@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prosper Ossaiku | Backend Software Engineer — Building Intelligent backend systems to solve real problems.">
+    <meta name="description" content="Prosper Ossaiku | Backend Software Engineer. Building intelligent backend systems to solve real problems. Python, Django, FastAPI, AI and data systems.">
+    <meta name="theme-color" content="#0b0c0f">
 
     <meta property="og:site_name" content="Prosper Ossaiku">
     <meta property="og:url" content="https://ossaiku.me">
+    <meta property="og:title" content="Prosper Ossaiku | Backend Software Engineer">
+    <meta property="og:description" content="Building intelligent backend systems to solve real problems.">
     <meta property="og:image" content="https://ossaiku.me/img/pic.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -23,729 +26,355 @@
     <link rel="icon" href="img/pic.webp" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9DHEDC480B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9DHEDC480B');
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9DHEDC480B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-9DHEDC480B');
+    </script>
 </head>
-
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <a href="#" class="logo">&lt;/&gt; PROSPER OSSAIKU</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-            <i class="fas fa-bars" id="menuIcon"></i>
-        </button>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Living layer: cursor-reactive dot field + scroll progress -->
+    <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ==================== MOBILE TOP BAR ==================== -->
+    <header class="topbar" aria-label="Site header">
+        <a href="#top" class="topbar-logo">PO<span class="accent">.</span>ssaiku</a>
+        <div class="topbar-actions">
+            <button class="palette-trigger" id="paletteTriggerMobile" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>Jump</span><kbd>⌘K</kbd>
+            </button>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile drawer -->
+    <div class="drawer-scrim" id="drawerScrim" hidden></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
+        <div class="md-head">
+            <span class="mono muted">INDEX</span>
+            <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <ul class="md-links" id="mdLinks">
+            <li><a href="#overview"><span class="mono muted">01</span>Overview</a></li>
+            <li><a href="#projects"><span class="mono muted">02</span>Projects</a></li>
+            <li><a href="#architecture"><span class="mono muted">03</span>System Design</a></li>
+            <li><a href="#experience"><span class="mono muted">04</span>Experience</a></li>
+            <li><a href="#stack"><span class="mono muted">05</span>Stack Matrix</a></li>
+            <li><a href="#contact"><span class="mono muted">06</span>Contact</a></li>
         </ul>
+        <div class="md-foot">
+            <div class="status-line"><span class="status-dot" aria-hidden="true"></span>Available for opportunities</div>
+            <div class="mono muted" id="mobileClock">--:--:-- WAT</div>
+        </div>
     </nav>
-    <div class="nav-overlay" id="navOverlay"></div>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
-        <div class="hero-wrap">
-            <div class="hero-content">
-                <div class="hero-badge reveal">
-                    <span class="dot"></span>
-                    Available for opportunities
-                </div>
-                <h1 class="reveal reveal-delay-1">
-                    Building intelligent backend systems<br>
-                    <span class="gradient-text">to solve real problems</span>
-                </h1>
-                <p class="hero-desc reveal reveal-delay-2">
-                    <strong>Backend Software Engineer | AI & Data Systems</strong>
-                    <br>
-                    I architect scalable server-side systems and integrate AI workflows that deliver production-ready results faster. Specializing in <strong>Python, Django, FastAPI</strong> and data infrastructure.
-                </p>
-                <div class="hero-buttons reveal reveal-delay-3">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-                <div class="social-row reveal reveal-delay-3">
-                    <a href="https://github.com/Prosperiko" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/prosper-ossaiku" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://x.com/Prospericode" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-                    <a href="mailto:prosperossaiku@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="resume/ProsperOs_res.pdf" aria-label="View Resume"><i class="fas fa-file-pdf"></i></a>
-                </div>
-            </div>
-            <div class="hero-photo reveal reveal-delay-2">
-                <img src="img/pic.webp" alt="Prosper Ossaiku">
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-        <div class="section-header reveal">
-            <div class="section-label">Portfolio</div>
-            <h2 class="section-title">Featured Projects</h2>
-        </div>
-        <div class="projects-grid">
-
-            <!-- GIScopo -->
-            <div class="project-card reveal">
-                <div class="project-image">
-                    <img src="img/backgound/gis.webp" alt="Giscopo screenshot" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <div class="project-domain">Geospatial · SaaS</div>
-                    <div class="project-title">GIScopo - Automated Academic Report Engine</div>
-                    <div class="project-desc">An automated web application that ingests raw spatial data and programmatically compiles it into clean, structured PDF reports.</div>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">FastAPI</span>
-                        <span class="project-tag">Paystack</span>
-                        <span class="project-tag">OpenAI API</span>
-                        <span class="project-tag">Groq API</span>
-                        <span class="project-tag">Google API</span>
-                    </div>
-                    <button class="case-study-btn" data-modal="modal-giscopo">
-                        <i class="fas fa-book-open"></i> Read Case Study
-                    </button>
-                    <div class="project-links">
-                        <a href="https://giscopo.onrender.com" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></a>
-                        <a href="https://github.com/Prosperiko/giscopo" target="_blank" rel="noopener" class="project-link github"><i class="fab fa-github"></i> View Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Fincom -->
-            <div class="project-card reveal">
-                <div class="project-image">
-                    <img src="img/backgound/fincom.webp" alt="Fincom screenshot" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <div class="project-domain">Fintech · Full-Stack</div>
-                    <div class="project-title">Fincom - Finance Tracker</div>
-                    <div class="project-desc">A streamlined expense-tracking application with a robust backend architecture to securely log, categorize, and calculate daily financial transactions.</div>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Flask</span>
-                        <span class="project-tag">SQLite</span>
-                        <span class="project-tag">OpenAI API</span>
-                    </div>
-                    <button class="case-study-btn" data-modal="modal-fincom">
-                        <i class="fas fa-book-open"></i> Read Case Study
-                    </button>
-                    <div class="project-links">
-                        <a href="https://fincom.onrender.com" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></a>
-                        <a href="https://github.com/Prosperiko/fincom" target="_blank" rel="noopener" class="project-link github"><i class="fab fa-github"></i> View Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DRID Launchpad -->
-            <div class="project-card reveal">
-                <div class="project-image">
-                    <img src="img/backgound/drid.webp" alt="DRID Launchpad screenshot" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <div class="project-domain">Community · Full-Stack</div>
-                    <div class="project-title">DRID Launchpad - Idea Validation Platform</div>
-                    <div class="project-desc">A full-stack community platform where builders pitch startup ideas, gather upvotes, and debate them in comment threads, with live trending rankings, search, and a demo pipeline that re-seeds itself on every deploy.</div>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Django 6</span>
-                        <span class="project-tag">SQLite</span>
-                        <span class="project-tag">Gunicorn + WhiteNoise</span>
-                        <span class="project-tag">Bootstrap 5</span>
-                        <span class="project-tag">Render</span>
-                    </div>
-                    <button class="case-study-btn" data-modal="modal-drid">
-                        <i class="fas fa-book-open"></i> Read Case Study
-                    </button>
-                    <div class="project-links">
-                        <a href="https://drid-launchpad.onrender.com" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></a>
-                        <a href="https://github.com/Prosperiko/DRID-LAUNCHPAD" target="_blank" rel="noopener" class="project-link github"><i class="fab fa-github"></i> View Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- AI Document Intelligence -->
-            <div class="project-card reveal reveal-delay-1">
-                <div class="project-image">
-                    <img src="img/backgound/docai.webp" alt="AI Document Intelligence Engine screenshot" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <div class="project-domain">AI · RAG &amp; OCR</div>
-                    <div class="project-title">AI Document Intelligence Engine</div>
-                    <div class="project-desc">A BYOK platform that allows users to upload documents and query them in real-time using RAG and OCR, bypassing standard subscription limits.</div>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">OpenAI API</span>
-                        <span class="project-tag">RAG</span>
-                        <span class="project-tag">OCR</span>
-                    </div>
-                    <button class="case-study-btn" data-modal="modal-docai">
-                        <i class="fas fa-book-open"></i> Read Case Study
-                    </button>
-                    <div class="project-links">
-                        <a href="https://docuaimind.streamlit.app/" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></a>
-                        <a href="https://github.com/Prosperiko/GEN-AI-Project" target="_blank" rel="noopener" class="project-link github"><i class="fab fa-github"></i> View Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Xthetics -->
-            <div class="project-card reveal">
-                <div class="project-image">
-                    <img src="img/backgound/est.webp" alt="Xthetics screenshot" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <div class="project-domain">Retail · Front-End</div>
-                    <div class="project-title">Xthetics</div>
-                    <div class="project-desc">A highly interactive, production-ready landing page for a retail brand with optimized media delivery and responsive design.</div>
-                    <div class="project-tags">
-                        <span class="project-tag">HTML</span>
-                        <span class="project-tag">CSS</span>
-                        <span class="project-tag">Javascript</span>
-                        <span class="project-tag">Vercel</span>
-                    </div>
-                    <button class="case-study-btn" data-modal="modal-xthetics">
-                        <i class="fas fa-book-open"></i> Read Case Study
-                    </button>
-                    <div class="project-links">
-                        <a href="https://xthetics.vercel.app" target="_blank" rel="noopener" class="project-link">View Project <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></a>
-                        <a href="https://github.com/Prosperiko/xthetics" target="_blank" rel="noopener" class="project-link github"><i class="fab fa-github"></i> View Code</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ============ MODALS ============ -->
-
-    <!-- Fincom Modal -->
-    <div class="modal-overlay" id="modal-fincom">
-        <div class="modal">
-            <button class="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h3>Fincom - Finance Tracker</h3>
-                <p>Backend Architecture & Performance Deep Dive</p>
-            </div>
-            <div class="modal-body">
-                <div class="modal-section">
-                    <h4><i class="fas fa-exclamation-circle"></i> The Problem</h4>
-                    <p>Many personal finance tools are bloated with unnecessary features, making it overly complex for users to simply track what comes in and what goes out. Users needed a lightweight, focused tool without the overhead of full-suite financial software.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-lightbulb"></i> The Solution</h4>
-                    <p>I led the team that designed and built Fincom (MVP), a quick demo project and a streamlined expense-tracking application with a robust backend architecture to securely log, categorize, and calculate daily financial transactions. Integrated an AI chatbot for personalized financial recommendations using OpenAI API.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-sitemap"></i> System Architecture</h4>
-                    <div class="architecture-block">
-<pre>┌─────────────┐     ┌──────────────┐     ┌──────────┐
-│   Client    │────▶│  Flask API   │────▶│  SQLite  │
-│  (Browser)  │     │  (Python)    │     │  (ORM)   │
-└─────────────┘     └──────────────┘     └──────────┘
-                            │
-                            ▼
-                     ┌──────────────┐
-                     │  OpenAI API  │
-                     │  (Chatbot)   │
-                     └──────────────┘</pre>
-                    </div>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-chart-line"></i> Key Metrics</h4>
-                    <div class="metrics-grid">
-                        
-                        <div class="metric-card">
-                            <div class="metric-value">&lt;200ms</div>
-                            <div class="metric-label">API Response</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">OpenAI</div>
-                            <div class="metric-label">Spending Chatbot</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">bcrypt</div>
-                            <div class="metric-label">Auth Hashing</div>
+    <!-- ==================== DESKTOP LEFT RAIL ==================== -->
+    <div class="shell" id="top">
+        <aside class="rail" aria-label="Profile and navigation">
+            <div class="rail-inner">
+                <div class="rail-id">
+                    <div class="rail-id-head">
+                        <!-- <span class="avatar" id="railAvatar">
+                            <img src="img/pic.webp" alt="Portrait of Prosper Ossaiku" width="56" height="56" onerror="this.parentElement.classList.add('no-img')">
+                            <span class="avatar-dot" aria-hidden="true"></span>
+                        </span> -->
+                        <div>
+                            <h1 class="rail-name">Prosper Ossaiku</h1>
+                            <p class="rail-role">Software Engineer — backend systems and AI workflows on Python, Django and FastAPI.</p>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- GIScopo Modal -->
-    <div class="modal-overlay" id="modal-giscopo">
-        <div class="modal">
-            <button class="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h3>GIScopo - Automated Academic Report Engine</h3>
-                <p>Spatial Data Pipeline & Report Generation</p>
-            </div>
-            <div class="modal-body">
-                <div class="modal-section">
-                    <h4><i class="fas fa-exclamation-circle"></i> The Problem</h4>
-                    <p>Generating standardized spatial topology reports manually was a slow, error-prone process that bottlenecked spatial data analysis. Researchers and students spent hours formatting raw satellite data into usable academic reports.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-lightbulb"></i> The Solution</h4>
-                    <p>I engineered GIScopo, an automated web application deployed on Render that connects to Google Earth Engine API, ingests raw spatial data, and programmatically compiles it into clean, structured PDF reports with AI-generated insights and satellite imagery of specified locations.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-sitemap"></i> System Architecture</h4>
-                    <div class="architecture-block">
-<pre>┌─────────────┐     ┌──────────────┐     ┌──────────────┐
-│   Client    │────▶│   FastAPI    │────▶│   Postgres   │
-│  (Browser)  │     │   (Python)   │     │   (Reports)  │
-└─────────────┘     └──────────────┘     └──────────────┘
-                            │
-              ┌─────────────┼─────────────┐
-              ▼             ▼             ▼
-        ┌─────────┐  ┌──────────┐  ┌──────────┐
-        │ Google  │  │  OpenAI  │  │ Paystack │
-        │  API    │  │   API    │  │ (Payments)│
-        └─────────┘  └──────────┘  └──────────┘</pre>
+                    <div class="rail-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Available for opportunities</span>
+                    </div>
+                    <div class="rail-clock mono" aria-label="Local time in Lagos, Nigeria">
+                        <span id="railClock">--:--:--</span><span class="muted"> WAT · Lagos, NG</span>
                     </div>
                 </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-chart-line"></i> Key Metrics</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-value">4h → 3m</div>
-                            <div class="metric-label">Report Generation</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">Auto</div>
-                            <div class="metric-label">Report Formatting</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">3</div>
-                            <div class="metric-label">APIs Integrated</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">CI/CD</div>
-                            <div class="metric-label">Deployment</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- DRID Launchpad Modal -->
-    <div class="modal-overlay" id="modal-drid">
-        <div class="modal">
-            <button class="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h3>DRID Launchpad - Idea Validation Platform</h3>
-                <p>Full-Stack Django Build & Self-Healing Deploy Pipeline</p>
-            </div>
-            <div class="modal-body">
-                <div class="modal-section">
-                    <h4><i class="fas fa-exclamation-circle"></i> The Problem</h4>
-                    <p>Early-stage builders validate ideas in group chats and spreadsheets - feedback scatters across threads, good ideas sink unnoticed, and there's no single place to see which concepts the community actually wants. I wanted a platform where an idea lives or dies on visible community signal, not on who shouts loudest.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-lightbulb"></i> The Solution</h4>
-                    <p>I designed and shipped DRID Launchpad end-to-end on Django 6: custom registration built on Django's auth system, idea submission with auto-generated slugs (a duplicate title appends -1, -2 instead of crashing), and a one-vote-per-user rule enforced by a database constraint; not just hidden UI. Upvoting is a single AJAX call with no page reload, Trending ranks by votes then engagement, and edit/delete permissions are checked server-side so a tampered form can't bypass them. Because Render's free tier wipes SQLite on every deploy, I wrote a <code>seed_demo</code> management command that rebuilds all demo data at build time so the site heals itself on every push.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-sitemap"></i> System Architecture</h4>
-                    <div class="architecture-block">
-<pre>┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│   Client    │────▶│   Gunicorn   │────▶│   SQLite    │
-│  (Browser)  │     │  (Django 6)  │     │  (migrated +│
-└─────────────┘     └──────────────┘     │   seeded)   │
-                                         └─────────────┘
-                        │
-                        ▼
-                 ┌──────────────┐
-                 │  WhiteNoise  │
-                 │ (compressed  │
-                 │static files) │
-                 └──────────────┘</pre>
-                    </div>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-chart-line"></i> Key Metrics</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-value">8</div>
-                            <div class="metric-label">Ideas Auto-Seeded</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">0</div>
-                            <div class="metric-label">Secrets in Code</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">1</div>
-                            <div class="metric-label">Vote/User (DB-Enforced)</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">Auto</div>
-                            <div class="metric-label">Deploy on Every Push</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                <nav class="rail-nav" aria-label="Sections">
+                    <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+                    <ul id="railNavList">
+                        <li><a href="#overview" data-spy="overview"><span class="mono nav-num">01</span>Overview</a></li>
+                        <li><a href="#projects" data-spy="projects"><span class="mono nav-num">02</span>Projects</a></li>
+                        <li><a href="#architecture" data-spy="architecture"><span class="mono nav-num">03</span>System Design</a></li>
+                        <li><a href="#experience" data-spy="experience"><span class="mono nav-num">04</span>Experience</a></li>
+                        <li><a href="#stack" data-spy="stack"><span class="mono nav-num">05</span>Stack Matrix</a></li>
+                        <li><a href="#contact" data-spy="contact"><span class="mono nav-num">06</span>Contact</a></li>
+                    </ul>
+                </nav>
 
-    <!-- DocAI Modal -->
-    <div class="modal-overlay" id="modal-docai">
-        <div class="modal">
-            <button class="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h3>AI Document Intelligence Engine</h3>
-                <p>BYOK Architecture & RAG Pipeline</p>
-            </div>
-            <div class="modal-body">
-                <div class="modal-section">
-                    <h4><i class="fas fa-exclamation-circle"></i> The Problem</h4>
-                    <p>Free-tier conversational AI platforms strictly limit document uploads and query volumes, leaving students and researchers blocked during critical study sessions. Users needed unrestricted access without hitting paywalls.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-lightbulb"></i> The Solution</h4>
-                    <p>I architected a custom web platform integrating OpenAI's API, Retrieval-Augmented Generation (RAG), and OCR scanning with a BYOK (Bring Your Own Key) model. Users plug in their own API keys and bypass standard subscription limits.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-sitemap"></i> System Architecture</h4>
-                    <div class="architecture-block">
-<pre>┌─────────────┐     ┌──────────────┐     ┌─────────────┐
-│   Client    │────▶│  Streamlit   │────▶│  ChromaDB   │
-│  (Browser)  │     │   (Python)   │     │  (Vectors)  │
-└─────────────┘     └──────────────┘     └─────────────┘
-                            │
-              ┌─────────────┴─────────────┐
-              ▼                           ▼
-        ┌──────────┐               ┌──────────┐
-        │  OpenAI  │               │   OCR    │
-        │   API    │               │ (Tesseract)
-        │ (BYOK)   │               └──────────┘
-        └──────────┘</pre>
-                    </div>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-chart-line"></i> Key Metrics</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-value">BYOK</div>
-                            <div class="metric-label">No Subscription Needed</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">RAG + OCR</div>
-                            <div class="metric-label">Scanned Docs Supported</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">ChromaDB</div>
-                            <div class="metric-label">Vector Search</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">Tesseract</div>
-                            <div class="metric-label">OCR Engine</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                <button class="palette-trigger wide" id="paletteTrigger" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span>Search / Jump</span><kbd>⌘K</kbd>
+                </button>
 
-    <!-- Xthetics Modal -->
-    <div class="modal-overlay" id="modal-xthetics">
-        <div class="modal">
-            <button class="modal-close" aria-label="Close modal"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h3>Xthetics</h3>
-                <p>Performance-Optimized Media Delivery</p>
-            </div>
-            <div class="modal-body">
-                <div class="modal-section">
-                    <h4><i class="fas fa-exclamation-circle"></i> The Problem</h4>
-                    <p>Visual-heavy platforms frequently suffer from slow load times and inefficient media delivery, which severely damages user retention. The client needed a landing page that felt premium without sacrificing performance.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-lightbulb"></i> The Solution</h4>
-                    <p>The client needed a premium-feeling brand page that still loaded fast on Nigerian mobile networks. I built Xthetics as a static site on Vercel's edge network - compressing and resizing the visual assets cut the image payload from 2.4MB to 0.18MB and brought the page to a 100 Lighthouse score across 12+ responsive breakpoints.</p>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-sitemap"></i> System Architecture</h4>
-                    <div class="architecture-block">
-<pre>┌─────────────┐     ┌──────────────┐
-│   Client    │────▶│ Vercel Edge  │
-│  (Browser)  │     │ (CDN + HTTPS)│
-└─────────────┘     └──────────────┘
-                            │
-                            ▼
-                     ┌──────────────┐
-                     │  Compressed  │
-                     │  WebP Images │
-                     └──────────────┘</pre>
-                    </div>
-                </div>
-                <div class="modal-section">
-                    <h4><i class="fas fa-chart-line"></i> Key Metrics</h4>
-                    <div class="metrics-grid">
-                        <div class="metric-card">
-                            <div class="metric-value">2s</div>
-                            <div class="metric-label">Load Time Reduction</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">2.4→0.18MB</div>
-                            <div class="metric-label">Image Payload</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">100</div>
-                            <div class="metric-label">Lighthouse Score</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-value">12+</div>
-                            <div class="metric-label">Breakpoints</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- About -->
-    <section id="about">
-        <div class="section-header reveal">
-            <div class="section-label">About Me</div>
-            <h2 class="section-title">The Mind Behind The Architecture</h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-text reveal">
-
-                <p>I specialize in building backend systems, data pipelines, and AI-driven platforms. Using <strong>Python, Django, FastAPI</strong>, and data tools like <strong>Pandas</strong>, I turn complex business problems into scalable, reliable infrastructure.</p>
-
-                <p>I’ve led teams in Cowrywise’s skill-based backend track and the Programmify internship, shipped services in FastAPI and Django, and run a campus campaign that reached every student email at UNIBEN.</p>
-
-                <p>I'm driven by curiosity and the achievements of others. If it solves a real problem for real people, I want to build it. For fun: I enjoy playing chess and table tennis.</p>
-            </div>
-            <div class="about-stats reveal reveal-delay-1">
-                <div class="stat-card">
-                    <div class="number">2+</div>
-                    <div class="label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="number">5+</div>
-                    <div class="label">Projects Built</div>
-                </div>
-                <div class="stat-card">
-                    <div class="number">5+</div>
-                    <div class="label">Core Technologies</div>
-                </div>
-                <div class="stat-card">
-                    <div class="number">3+</div>
-                    <div class="label">Microservices Shipped</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-        <div class="section-header reveal">
-            <div class="section-label">Skills & Services</div>
-            <h2 class="section-title">What I Bring To The Table</h2>
-        </div>
-        <div class="skills-categories reveal">
-            <div class="skill-category">
-                <h3>Backend & APIs</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Django</span>
-                    <span class="skill-tag">FastAPI</span>
-                    <span class="skill-tag">Flask</span>
-                    <span class="skill-tag">Javascript</span>
-                    <span class="skill-tag">RESTful APIs</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>AI & Machine Learning</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Agentic Workflows</span>
-                    <span class="skill-tag">Local/Offline Model Deployment</span>
-                    <span class="skill-tag">OpenAI Integration</span>
-                    <span class="skill-tag">Scikit-Learn</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Data & Infrastructure</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">PCAD Certified · Python Institute</span>
-                    <span class="skill-tag">SQL / MySQL</span>
-                    <span class="skill-tag">Pandas</span>
-                    <span class="skill-tag">NumPy</span>
-                    <span class="skill-tag">System Design</span>
-                    <span class="skill-tag">Git & GitHub</span>
-                    <span class="skill-tag">Render</span>
-                    <span class="skill-tag">Postgres</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Core Competencies</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">System Architecture</span>
-                    <span class="skill-tag">Data Analytics</span>
-                    <span class="skill-tag">Technical Team Leadership</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience">
-        <div class="section-header reveal">
-            <div class="section-label">Experience</div>
-            <h2 class="section-title">Where I've Made Impact</h2>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item reveal">
-                <div class="timeline-date">March 2026 — Present</div>
-                <div class="timeline-title">Team Lead, Cowrywise Skill-Based Program (Backend Engineering Track)- Subgroup</div>
-                <div class="timeline-company">Cowrywise</div>
-                <div class="timeline-desc">Lead a 4-person backend team, shipping 3+ lightweight microservices and external API integrations in FastAPI to optimize data retrieval and backend communication, while managing sprint deliverables and resolving technical escalations.</div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-date">October 2025 — December 2025</div>
-                <div class="timeline-title">Fullstack Engineering Intern Team Lead</div>
-                <div class="timeline-company">Programmify Internship Program (PIP4)</div>
-                <div class="timeline-desc">Led a 5-person engineering team through weekly challenges and intensive Build Weeks, owning deliverables and unblocking technical issues. When a submission deadline nearly slipped, I introduced daily check-ins to keep part-time teammates aligned, thankfully we delivered on time.</div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-date">October 2025 — April 2026</div>
-                <div class="timeline-title">Hult Prize Campus Director</div>
-                <div class="timeline-company">Hult Prize UNIBEN</div>
-                <div class="timeline-desc">Drove campus-wide outreach for one of the world's largest student startup competitions: partnered with the university webmaster to reach every UNIBEN student through official school email, then amplified across Instagram, LinkedIn, and WhatsApp communities of 500+ members each. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7459610547127439360/">See post</a>.</div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-date">August 2024 — February 2025</div>
-                <div class="timeline-title">Python & Machine Learning Trainee</div>
-                <div class="timeline-company">Yomi Denzel Foundation</div>
-                <div class="timeline-desc">Contributed to multiple projects from simple calculators to mini games to predictive machine learning. Assisted peers in debugging and reviewing code, fostering team productivity.</div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-date">June 2026 — Present</div>
-                <div class="timeline-title">Freelance Software Developer</div>
-                <div class="timeline-company">Freelance</div>
-                <div class="timeline-desc">Engineering and deploying responsive, production-ready brand pages end-to-end - from client requirements to hosting and handoff.</div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-date">March 2025 — Present</div>
-                <div class="timeline-title">Lead Developer</div>
-                <div class="timeline-company">CoinFlux Ltd</div>
-                <div class="timeline-desc">Led development of a finance tracker implementing authentication and data analytics modules. Built an AI chatbot for personalized financial recommendations, enhancing user data insights and security.</div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-date">October 2024 — February 2025</div>
-                <div class="timeline-title">Python Data Analyst Trainee</div>
-                <div class="timeline-company">Yomi Denzel Foundation</div>
-                <div class="timeline-desc">Cleaned and standardized large datasets using Pandas and NumPy. Automated processes to save analysis time and reduce manual errors. Built visual dashboards in Tableau and analysis with Matplotlib, providing actionable insights.</div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-date">July 2024 — September 2024</div>
-                <div class="timeline-title">Data Analyst Intern</div>
-                <div class="timeline-company">KultureHire — India</div>
-                <div class="timeline-desc">Completed a capstone project analyzing business data, presented through comprehensive Power BI dashboards and reports. Enhanced communication skills by effectively presenting complex technical findings to non-technical audiences.</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Beyond the Code -->
-    <section id="beyond">
-        <div class="section-header reveal">
-            <div class="section-label">Beyond the Code</div>
-            <h2 class="section-title">Where Else I Show Up</h2>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item reveal">
-                <div class="timeline-date">Writing</div>
-                <div class="timeline-title"><a href="https://www.linkedin.com/pulse/tech-startup-resource-directory-save-message-prosper-ossaiku--jq6lf/">The Tech Resource</a></div>
-                <div class="timeline-company">Published on LinkedIn</div>
-                <div class="timeline-desc">A curated directory of tools and resources for students, developers, and startups - the stuff I wish someone had handed me earlier, in one place. <a href="https://github.com/Prosperiko/The-Tech-Startup-Resource-Directory">Browse the repo</a>.</div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-date">Volunteering</div>
-                <div class="timeline-title"><a href="https://www.linkedin.com/posts/prosper-ossaiku_eyif-eyif20-edoyouthimpactforum-ugcPost-7497281647969497088-eYu-/">Media &amp; Communications Volunteer</a></div>
-                <div class="timeline-company">EYIF 2.0</div>
-                <div class="timeline-desc">Worked with the media support team to handle photography, videography, and social media management because products aren't the only things worth capturing well.</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-        <div class="section-header reveal">
-            <div class="section-label">Contact</div>
-            <h2 class="section-title">Let's Build Something Together</h2>
-        </div>
-        <div class="contact-grid">
-            <div class="reveal">
-                <p class="contact-text">I'm always open to connecting with creative minds and tech enthusiasts. Whether you have a bold new project or just want to share some tech inspiration, I'd love to hear from you. Let's collaborate and make something inspiring!</p>
-                <div class="contact-links">
-                    <a href="mailto:prosperossaiku@gmail.com" class="contact-link">
-                        <div class="icon-wrap"><i class="fas fa-envelope"></i></div>
-                        <div class="link-info">
-                            <span class="link-label">Email</span>
-                            <span class="link-meta">prosperossaiku@gmail.com</span>
-                        </div>
+                <div class="rail-links">
+                    <a class="rail-link" href="https://github.com/Prosperiko" target="_blank" rel="noopener">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                        <span>github.com/Prosperiko</span>
                     </a>
-                    <a href="https://github.com/Prosperiko" target="_blank" rel="noopener" class="contact-link">
-                        <div class="icon-wrap"><i class="fab fa-github"></i></div>
-                        <div class="link-info">
-                            <span class="link-label">GitHub</span>
-                            <span class="link-meta">@Prosperiko</span>
-                        </div>
+                    <a class="rail-link" href="https://linkedin.com/in/prosper-ossaiku" target="_blank" rel="noopener">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.78C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.78 24h20.44c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0Z"/></svg>
+                        <span>in/prosper-ossaiku</span>
                     </a>
-                    <a href="https://linkedin.com/in/prosper-ossaiku" target="_blank" rel="noopener" class="contact-link">
-                        <div class="icon-wrap"><i class="fab fa-linkedin-in"></i></div>
-                        <div class="link-info">
-                            <span class="link-label">LinkedIn</span>
-                            <span class="link-meta">prosper-ossaiku</span>
-                        </div>
+                    <a class="rail-link" href="https://x.com/Prospericode" target="_blank" rel="noopener">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.4Z"/></svg>
+                        <span>@Prospericode</span>
                     </a>
-                    <a href="https://x.com/Prospericode" target="_blank" rel="noopener" class="contact-link">
-                        <div class="icon-wrap"><i class="fab fa-x-twitter"></i></div>
-                        <div class="link-info">
-                            <span class="link-label">Twitter / X</span>
-                            <span class="link-meta">@Prospericode</span>
-                        </div>
+                    <button class="rail-link as-btn" id="railCopyEmail" type="button">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+                        <span>copy email</span>
+                    </button>
+                    <a class="rail-link" href="resume/ProsperOs_res.pdf">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+                        <span>resume.pdf</span>
                     </a>
                 </div>
             </div>
-            <div class="contact-card reveal reveal-delay-1">
-                <p>Want a deeper look at my experience and skills?</p>
-                <a href="resume/ProsperOs_res.pdf" class="btn btn-primary" style="width:100%; justify-content:center;">
-                    <i class="fas fa-file-pdf"></i> View Resume
-                </a>
-            </div>
-        </div>
-    </section>
+        </aside>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; <script>document.write(new Date().getFullYear())</script> <a href="https://ossaiku.me">Prosper Ossaiku</a>. Crafted with curiosity and code.</p>
-    </footer>
+        <!-- ==================== MAIN COLUMN ==================== -->
+        <main id="main">
+
+            <!-- 01 · HERO -->
+            <section class="section" id="overview" aria-labelledby="overview-title">
+                <div class="sec-head">
+                    <span class="sec-index mono">01</span>
+                    <h2 class="sec-title" id="overview-title">Overview</h2>
+                </div>
+                <div class="hero-id">
+                    <span class="avatar hero-avatar" id="heroAvatar">
+                        <img src="img/pic.webp" alt="Portrait of Prosper Ossaiku" width="88" height="88" onerror="this.parentElement.classList.add('no-img')">
+                        <span class="avatar-dot" aria-hidden="true"></span>
+                    </span>
+                    <div class="hero-id-text">
+                        <h3 class="hero-name">Prosper Ossaiku</h3>
+                        <p class="hero-role mono" aria-label="Software Engineer"><span id="roleRotator">SOFTWARE ENGINEER</span><span class="caret" aria-hidden="true"></span></p>
+                    </div>
+                </div>
+                <p class="hero-line">I architect server-side systems and integrate AI workflows that ship production-ready results: FastAPI services, Django platforms, data pipelines, RAG pipelines, payment integrations. If it solves a real problem for real people, I want to build it.</p>
+
+                <div class="bento">
+                    <a class="bento-tile" href="#stack">
+                        <span class="bento-k mono">CORE STACK</span>
+                        <span class="bento-v">Python · Django · FastAPI</span>
+                        <span class="bento-d">REST APIs, Postgres and SQLite, deployed on Render and Vercel.</span>
+                    </a>
+                    <a class="bento-tile" href="#architecture">
+                        <span class="bento-k mono">STANDOUT SYSTEM</span>
+                        <span class="bento-v">GIScopo Report Engine</span>
+                        <span class="bento-d">Earth Engine data plus AI insights compiled into PDF reports. 4h to 3m.</span>
+                    </a>
+                    <div class="bento-tile">
+                        <span class="bento-k mono">CREDENTIAL</span>
+                        <span class="bento-v">PCAD Certified</span>
+                        <span class="bento-d">Python Institute certification, plus team leadership across two programs.</span>
+                    </div>
+                    <button class="bento-tile as-btn" id="bentoCopyEmail" type="button">
+                        <span class="bento-k mono">DIRECT CONTACT</span>
+                        <span class="bento-v">prosperossaiku@gmail.com</span>
+                        <span class="bento-d">Click to copy. Open to backend roles, API builds, collaborations.</span>
+                    </button>
+                </div>
+
+                <dl class="stats-row">
+                    <div class="stat"><dt class="mono">YEARS</dt><dd>2+</dd></div>
+                    <div class="stat"><dt class="mono">PROJECTS SHIPPED</dt><dd>8+</dd></div>
+                    <div class="stat"><dt class="mono">MICROSERVICES</dt><dd>3+</dd></div>
+                    <div class="stat"><dt class="mono">CORE TECH</dt><dd>5+</dd></div>
+                </dl>
+            </section>
+
+            <!-- 02 · PROJECTS -->
+            <section class="section" id="projects" aria-labelledby="projects-title">
+                <div class="sec-head">
+                    <span class="sec-index mono">02</span>
+                    <h2 class="sec-title" id="projects-title">Selected Systems</h2>
+                    <span class="sec-note mono">7 featured projects · click a card for the case study</span>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects">
+                    <button class="chip is-active" data-filter="all">All</button>
+                    <button class="chip" data-filter="saas">APIs and SaaS</button>
+                    <button class="chip" data-filter="ai">AI and RAG</button>
+                    <button class="chip" data-filter="fullstack">Full-Stack</button>
+                    <button class="chip" data-filter="frontend">Front-End</button>
+                </div>
+
+                <ul class="proj-list" id="projList"><!-- cards injected by js/main.js from DATA --></ul>
+            </section>
+
+            <!-- 03 · ARCHITECTURE EXPLORER -->
+            <section class="section" id="architecture" aria-labelledby="arch-title">
+                <div class="sec-head">
+                    <span class="sec-index mono">03</span>
+                    <h2 class="sec-title" id="arch-title">System Design</h2>
+                    <span class="sec-note mono">grounded in GIScopo,an integration-heavy system</span>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="Architecture explorer views">
+                    <button class="tab is-active" role="tab" aria-selected="true" aria-controls="tab-topology" id="tabbtn-topology">Topology</button>
+                    <button class="tab" role="tab" aria-selected="false" aria-controls="tab-api" id="tabbtn-api">API Inspector</button>
+                    <span class="tab-note mono">SIMULATED SPEC · NO LIVE SERVER</span>
+                </div>
+
+                <!-- Tab A: topology -->
+                <div class="tab-panel" role="tabpanel" id="tab-topology" aria-labelledby="tabbtn-topology">
+                    <div class="topo-wrap">
+                        <p class="fine mono">TIP · CLICK A NODE TO INSPECT ITS RESPONSIBILITY, PROTOCOL AND FAILURE BEHAVIOUR. DASHED LINES SHOW THE REQUEST PATH.</p>
+                        <div class="topo-canvas" id="topoCanvas"><!-- SVG injected by js/main.js --></div>
+                        <aside class="inspector" id="nodeInspector" aria-live="polite"><!-- injected --></aside>
+                    </div>
+                    <p class="fine mono">TIP · CLICK A NODE TO INSPECT ITS RESPONSIBILITY, PROTOCOL AND FAILURE BEHAVIOUR. DASHED LINES SHOW THE REQUEST PATH.</p>
+                </div>
+
+                <!-- Tab B: API inspector -->
+                <div class="tab-panel" role="tabpanel" id="tab-api" aria-labelledby="tabbtn-api" hidden>
+                    <div class="api-wrap">
+                        <div class="api-side">
+                            <span class="api-side-label mono">ENDPOINTS</span>
+                            <div class="ep-list" id="epList" role="tablist" aria-label="Endpoints"><!-- injected --></div>
+                            <span class="api-side-label mono">SCENARIO</span>
+                            <div class="sc-list" id="scList" role="group" aria-label="Response scenarios"><!-- injected --></div>
+                        </div>
+                        <div class="api-view">
+                            <div class="api-meta">
+                                <span class="mono" id="apiStatus">200 OK</span>
+                                <span class="mono muted" id="apiLatency">~ simulated</span>
+                                <button class="copy-curl mono" id="copyCurl" type="button">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    copy cURL
+                                </button>
+                            </div>
+                            <div class="code-block mono" id="codeBlock" tabindex="0" aria-label="Simulated JSON response"></div>
+                            <div class="api-headers mono" id="apiHeaders"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04 · EXPERIENCE -->
+            <section class="section" id="experience" aria-labelledby="exp-title">
+                <div class="sec-head">
+                    <span class="sec-index mono">04</span>
+                    <h2 class="sec-title" id="exp-title">Experience</h2>
+                    <span class="sec-note mono">engineering, leadership, beyond the code</span>
+                </div>
+                <ol class="timeline" id="timeline"><!-- injected from DATA --></ol>
+                <h3 class="sub-head mono">LEADERSHIP &amp; RECOGNITION</h3>
+                <ol class="timeline" id="leadership"><!-- injected from DATA --></ol>
+                <h3 class="sub-head mono">EDUCATION &amp; TRAINING</h3>
+                <ol class="timeline" id="education"><!-- injected from DATA --></ol>
+                <h3 class="sub-head mono">BEYOND THE CODE</h3>
+                <ol class="timeline" id="beyond"><!-- injected from DATA --></ol>
+            </section>
+
+            <!-- 05 · STACK MATRIX -->
+            <section class="section" id="stack" aria-labelledby="stack-title">
+                <div class="sec-head">
+                    <span class="sec-index mono">05</span>
+                    <h2 class="sec-title" id="stack-title">Stack Matrix</h2>
+                    <span class="sec-note mono">only what the shipped projects actually use</span>
+                </div>
+                <div class="matrix" id="stackMatrix"><!-- injected from DATA --></div>
+            </section>
+
+            <!-- 06 · CONTACT -->
+            <section class="section" id="contact" aria-labelledby="contact-title">
+                <div class="sec-head">
+                    <span class="sec-index mono">06</span>
+                    <h2 class="sec-title" id="contact-title">Contact</h2>
+                </div>
+                <div class="contact-card">
+                    <p class="contact-lede">Bold project, hard backend problem, or just tech inspiration. My inbox is open.</p>
+                    <div class="contact-row">
+                        <button class="btn-primary" id="contactCopyEmail" type="button">
+                            <span class="mono">prosperossaiku@gmail.com</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        </button>
+                        <a class="btn-ghost" href="resume/ProsperOs_res.pdf">Resume (PDF)</a>
+                    </div>
+                    <div class="contact-alt mono">
+                        <a href="https://github.com/Prosperiko" target="_blank" rel="noopener">github</a>
+                        <a href="https://linkedin.com/in/prosper-ossaiku" target="_blank" rel="noopener">linkedin</a>
+                        <a href="https://x.com/Prospericode" target="_blank" rel="noopener">X- @Prospericode</a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="colophon">
+                <span class="mono">PROSPER OSSAIKU · LAGOS, NG</span>
+                <span class="mono muted">VANILLA HTML5 + CSS3 + JS · NO FRAMEWORKS · <span id="year"> <script>document.write(new Date().getFullYear())</script> </span></span>
+                <button class="theme-toggle mono" id="themeToggle" type="button" aria-label="Toggle color theme" aria-keyshortcuts="T">THEME: <span id="themeLabel">DARK</span></button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ==================== CASE STUDY DRAWER ==================== -->
+    <div class="drawer-scrim" id="caseScrim" hidden></div>
+    <aside class="case-drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+        <div class="drawer-head">
+            <div>
+                <span class="mono drawer-domain" id="drawerDomain"></span>
+                <h3 id="drawerTitle"></h3>
+            </div>
+            <button class="icon-btn" id="caseClose" aria-label="Close case study">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="drawer-body" id="drawerBody"><!-- injected from DATA --></div>
+    </aside>
+
+    <!-- ==================== COMMAND PALETTE ==================== -->
+    <div class="palette-scrim" id="paletteScrim" hidden></div>
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+        <div class="palette-input-row">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="paletteInput" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-activedescendant="" placeholder="Type a command or search..." autocomplete="off" spellcheck="false">
+            <kbd>ESC</kbd>
+        </div>
+        <ul class="palette-list" id="paletteList" role="listbox" aria-label="Commands"><!-- injected --></ul>
+        <div class="palette-foot mono">
+            <span><kbd>↑↓</kbd> move</span><span><kbd>↵</kbd> run</span><span><kbd>T</kbd> theme</span><span><kbd>?</kbd> shortcuts</span>
+        </div>
+    </div>
+
+    <!-- ==================== SHORTCUTS SHEET ==================== -->
+    <div class="palette-scrim" id="helpScrim" hidden></div>
+    <div class="help-sheet" id="helpSheet" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden>
+        <div class="drawer-head">
+            <h3>Keyboard shortcuts</h3>
+            <button class="icon-btn" id="helpClose" aria-label="Close shortcuts">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <ul class="help-list mono">
+            <li><span>Command palette</span><span><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>K</kbd></span></li>
+            <li><span>Toggle theme</span><span><kbd>T</kbd></span></li>
+            <li><span>This sheet</span><span><kbd>?</kbd></span></li>
+            <li><span>Close dialog / drawer</span><span><kbd>Esc</kbd></span></li>
+            <li><span>Jump to projects</span><span><kbd>G</kbd> then <kbd>P</kbd></span></li>
+        </ul>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="false"></div>
 
     <script src="js/main.js"></script>
 </body>
