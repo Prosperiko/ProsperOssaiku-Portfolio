@@ -6,7 +6,6 @@
 
 /* --------------------------------------------------------------------------
    DATA: single source of truth. All facts match the original site files.
-   Items marked [TODO] are slots for real numbers you have not published yet.
    -------------------------------------------------------------------------- */
 const DATA = {
 
@@ -48,9 +47,8 @@ const DATA = {
         { v: '3', l: 'APIS INTEGRATED' },
         { v: 'CI/CD', l: 'DEPLOYMENT' },
       ],
-      // [TODO] add real p95 latency or throughput once you have measured it
     },
-        {
+    {
       id: 'keepr',
       name: 'Keepr - Personal Knowledge Hub',
       domain: 'AI · SAAS · HYBRID SEARCH',
@@ -58,7 +56,7 @@ const DATA = {
       img: 'img/backgound/keepr.webp',
       alt: 'Keepr app screenshot',
       live: 'https://keepr.saveditsomewhere.workers.dev',
-      repo: 'https://github.com/saver123455678909', // private repository — the card hides the code link
+      repo: 'https://github.com/saver123455678909',
       tags: ['Python', 'FastAPI', 'Supabase', 'pgvector', 'Gemini', 'Next.js 16'],
       summary: 'Save links and notes in one tap. An AI worker enriches each item with a title, summary, tags and a 768-dim embedding, then hybrid keyword + semantic search finds anything by description.',
       problem: 'People save links and notes across five different apps and never find them again. Pure keyword search misses paraphrases; pure vector search misses exact handles and URLs.',
@@ -362,14 +360,8 @@ const DATA = {
       desc: 'Led a 5-person engineering team through weekly challenges and intensive Build Weeks, owning deliverables and unblocking technical issues. When a submission deadline nearly slipped, I introduced daily check-ins to keep part-time teammates aligned. We delivered on time.' },
     { when: 'JUN 2026 – PRESENT', title: 'Freelance Software Developer', org: 'FREELANCE',
       desc: 'Engineering and deploying responsive, production-ready softwares, brand pages end-to-end, from client requirements to hosting and handoff.' },
-    
     { when: 'OCT 2025 – APR 2026', title: 'Hult Prize Campus Director', org: 'HULT PRIZE UNIBEN',
       desc: 'Drove campus-wide outreach for one of the world\'s largest student startup competitions: partnered with the university webmaster to reach every UNIBEN student through official school email, then amplified across Instagram, LinkedIn, and WhatsApp communities of 500+ members each. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7459610547127439360/" target="_blank" rel="noopener">See post</a>. <b>Young Impact Leader</b> at the Hult Prize Nationals, May 2026.' },
-    
-    // { when: 'AUG 2024 – FEB 2025', title: 'Python & Machine Learning Trainee', org: 'YOMI DENZEL FOUNDATION',
-    //   desc: 'Contributed to multiple projects from simple calculators to mini games to predictive machine learning. Assisted peers in debugging and reviewing code, fostering team productivity.' },
-    // { when: 'OCT 2024 – FEB 2025', title: 'Python Data Analyst Trainee', org: 'YOMI DENZEL FOUNDATION',
-    //   desc: 'Cleaned and standardized large datasets using Pandas and NumPy. Automated processes to save analysis time and reduce manual errors. Built visual dashboards in Tableau and analysis with Matplotlib, providing actionable insights.' },
     { when: 'JUL 2024 – SEP 2024', title: 'Data Analyst Intern', org: 'KULTUREHIRE, INDIA',
       desc: 'Completed a capstone project analyzing business data, presented through comprehensive Power BI dashboards and reports. Learned to present complex technical findings to non-technical audiences.' },
   ],
@@ -382,18 +374,15 @@ const DATA = {
   ],
 
   education: [
-    { when: 'Oct 2026 – DEC 2026', title: 'Software Engineering Student', org: 'TTHE INCUBATOR HUB',
+    { when: 'OCT 2026 – DEC 2026', title: 'Software Engineering Student', org: 'THE INCUBATOR HUB',
       desc: 'Revisited core software engineering principles - backend architecture, APIs, and frontend design. Built a ticketing system handling idempotency and duplicate booking, available on my repo' },
-    { when: 'OCT 2025 – DEC 2025', title: 'Generative AI Track Student', org: 'TTHE INCUBATOR HUB',
+    { when: 'OCT 2025 – DEC 2025', title: 'Generative AI Track Student', org: 'THE INCUBATOR HUB',
       desc: 'Three-month intensive in software engineering with a generative AI specialization: RAG pipelines, vector embeddings, semantic search, prompt engineering, and LLM application design. Built a BYOK document-query platform (see projects).' },
-    
     { when: 'OCT 2024 – FEB 2025', title: 'Python Data Analyst Trainee', org: 'YOMI DENZEL FOUNDATION',
       desc: 'Cleaned and standardized large datasets with Pandas and NumPy, automated repetitive analysis tasks, and built Tableau dashboards and Matplotlib analyses. Ran concurrently with the ML track.' },
     { when: 'AUG 2024 – FEB 2025', title: 'Python & Machine Learning Trainee', org: 'YOMI DENZEL FOUNDATION',
       desc: 'Led the team that built Fincom, an expense-tracking MVP with a Flask backend and an OpenAI-powered chatbot (see projects). Assisted peers with debugging and code review.' },
   ],
-
-  
 
   leadership: [
     { when: 'MAY 2026 – JUN 2026', title: 'Graduate, Aspire Leaders Program - Harvard Collaboration Cohort 2', org: 'ASPIRE INSTITUTE · HARVARD UNIVERSITY',
@@ -496,13 +485,13 @@ function toggleTheme() {
   applyTheme(next);
   localStorage.setItem('po-theme', next);
   toast('Theme: ' + next);
+  readDotColors();
 }
 themeToggle.addEventListener('click', toggleTheme);
 initTheme();
 
 /* --------------------------------------------------------------------------
-   Reduced motion toggle (persisted), injected as a style override so it
-   works even without the OS-level media query
+   Reduced motion toggle (persisted), injected as a style override
    -------------------------------------------------------------------------- */
 const RM_CSS = 'html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}.reveal{opacity:1!important;transform:none!important}';
 function setReduced(on) {
@@ -518,6 +507,8 @@ function toggleReduced() {
   const on = !document.getElementById('po-rm-style');
   setReduced(on);
   toast('Reduced motion: ' + (on ? 'on' : 'off'));
+  if (on) bctx.clearRect(0, 0, innerWidth, innerHeight);
+  else { readDotColors(); sizeBg(); drawBg(); }
 }
 
 /* --------------------------------------------------------------------------
@@ -537,12 +528,7 @@ $('#year').textContent = new Date().getFullYear();
 /* --------------------------------------------------------------------------
    Reveal on scroll: transform and opacity only
    -------------------------------------------------------------------------- */
-const revealTargets = $$('.sec-head, .hero-line, .bento, .stats-row, .filter-bar, .proj-row, .tabs, .topo-wrap, .api-wrap, .timeline li, .sub-head, .matrix, .contact-card, .colophon');
-revealTargets.forEach((el) => el.classList.add('reveal'));
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); } });
-}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
-revealTargets.forEach((el) => revealObs.observe(el));
+
 
 /* --------------------------------------------------------------------------
    Scroll spy + animated hairline indicator in the rail
@@ -569,8 +555,30 @@ $$('main .section[id]').forEach((s) => spyObs.observe(s));
 /* --------------------------------------------------------------------------
    Shared overlay helpers: focus trap + Esc + scrim + focus restore
    -------------------------------------------------------------------------- */
+// let lastFocus = null;
+// function openOverlay(scrim, panel) {
+//   lastFocus = document.activeElement;
+//   scrim.hidden = false; panel.hidden = false;
+//   requestAnimationFrame(() => { scrim.classList.add('on'); panel.classList.add('on'); });
+//   document.body.style.overflow = 'hidden';
+//   const focusables = getFocusables(panel);
+//   (focusables[0] || panel).focus();
+//   if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
+// }
+// function closeOverlay(scrim, panel) {
+//   scrim.classList.remove('on'); panel.classList.remove('on');
+//   setTimeout(() => { scrim.hidden = true; panel.hidden = true; }, 220);
+//   document.body.style.overflow = '';
+//   if (lastFocus && lastFocus.focus) lastFocus.focus();
+// }
+
+
 let lastFocus = null;
+const overlayTimers = new WeakMap();
 function openOverlay(scrim, panel) {
+  const t = overlayTimers.get(panel);
+  if (t) { clearTimeout(t); overlayTimers.delete(panel); }
+  panel.dataset.open = '1';
   lastFocus = document.activeElement;
   scrim.hidden = false; panel.hidden = false;
   requestAnimationFrame(() => { scrim.classList.add('on'); panel.classList.add('on'); });
@@ -580,11 +588,15 @@ function openOverlay(scrim, panel) {
   if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
 }
 function closeOverlay(scrim, panel) {
+  if (panel.dataset.open !== '1') return;
+  delete panel.dataset.open;
   scrim.classList.remove('on'); panel.classList.remove('on');
-  setTimeout(() => { scrim.hidden = true; panel.hidden = true; }, 220);
+  const t = setTimeout(() => { scrim.hidden = true; panel.hidden = true; overlayTimers.delete(panel); }, 220);
+  overlayTimers.set(panel, t);
   document.body.style.overflow = '';
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
+
 function getFocusables(root) {
   return $$('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])', root)
     .filter((el) => el.offsetParent !== null || el === document.activeElement);
@@ -602,11 +614,19 @@ function trapTab(e, panel) {
    Mobile drawer
    -------------------------------------------------------------------------- */
 const drawerScrim = $('#drawerScrim'), mobileDrawer = $('#mobileDrawer');
-$('#menuBtn').addEventListener('click', () => openOverlay(drawerScrim, mobileDrawer));
-$('#drawerClose').addEventListener('click', () => closeOverlay(drawerScrim, mobileDrawer));
-drawerScrim.addEventListener('click', () => closeOverlay(drawerScrim, mobileDrawer));
-$$('#mdLinks a').forEach((a) => a.addEventListener('click', () => closeOverlay(drawerScrim, mobileDrawer)));
-mobileDrawer.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOverlay(drawerScrim, mobileDrawer); else trapTab(e, mobileDrawer); });
+function openDrawer() {
+  openOverlay(drawerScrim, mobileDrawer);
+  $('#menuBtn').setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  closeOverlay(drawerScrim, mobileDrawer);
+  $('#menuBtn').setAttribute('aria-expanded', 'false');
+}
+$('#menuBtn').addEventListener('click', openDrawer);
+$('#drawerClose').addEventListener('click', closeDrawer);
+drawerScrim.addEventListener('click', closeDrawer);
+$$('#mdLinks a').forEach((a) => a.addEventListener('click', closeDrawer));
+mobileDrawer.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); else trapTab(e, mobileDrawer); });
 
 /* --------------------------------------------------------------------------
    Projects: inject cards, filter chips with URL hash sync
@@ -614,23 +634,20 @@ mobileDrawer.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeO
 const projList = $('#projList');
 projList.innerHTML = DATA.projects.map((p) => `
   <li>
-    <button class="proj-row" data-id="${p.id}" data-cats="${p.cats.join(' ')}" aria-haspopup="dialog">
+    <div class="proj-row" data-id="${p.id}" data-cats="${p.cats.join(' ')}">
       <img class="proj-thumb" src="${p.img}" alt="${esc(p.alt)}" width="148" height="104" loading="lazy">
       <span class="proj-main">
         <span class="proj-domain">${esc(p.domain)}</span>
         <span class="proj-name">${esc(p.name)}</span>
         <span class="proj-sum">${esc(p.summary)}</span>
         <span class="proj-tags">${p.tags.map((t) => '<span class="tag">' + esc(t) + '</span>').join('')}</span>
-                <span class="proj-actions">
-          <span class="proj-open">OPEN CASE STUDY →</span>
+        <span class="proj-actions">
+          <button class="proj-open" type="button" aria-haspopup="dialog">OPEN CASE STUDY →</button>
           ${p.live ? `<a class="proj-ext" href="${p.live}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)} live">live</a>` : ''}
           ${p.repo ? `<a class="proj-ext" href="${p.repo}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)} repository">code</a>` : ''}
         </span>
-          <a class="proj-ext" href="${p.live}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)} live">live</a>
-          <a class="proj-ext" href="${p.repo}" target="_blank" rel="noopener" aria-label="Open ${esc(p.name)} repository">code</a>
-        </span>
       </span>
-    </button>
+    </div>
   </li>`).join('');
 
 const chips = $$('.chip');
@@ -671,7 +688,7 @@ function openCase(id) {
 }
 projList.addEventListener('click', (e) => {
   const ext = e.target.closest('a');
-  if (ext) { e.stopPropagation(); return; } // let live/code links work normally
+  if (ext) { e.stopPropagation(); return; }
   const row = e.target.closest('.proj-row');
   if (row) openCase(row.dataset.id);
 });
@@ -685,8 +702,8 @@ caseDrawer.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOve
 const tabTopo = $('#tabbtn-topology'), tabApi = $('#tabbtn-api');
 function selectTab(which) {
   const isTopo = which === 'topo';
-  tabTopo.classList.toggle('is-active', isTopo); tabTopo.setAttribute('aria-selected', isTopo);
-  tabApi.classList.toggle('is-active', !isTopo); tabApi.setAttribute('aria-selected', !isTopo);
+  tabTopo.classList.toggle('is-active', isTopo); tabTopo.setAttribute('aria-selected', String(isTopo));
+  tabApi.classList.toggle('is-active', !isTopo); tabApi.setAttribute('aria-selected', String(!isTopo));
   $('#tab-topology').hidden = !isTopo;
   $('#tab-api').hidden = isTopo;
 }
@@ -771,12 +788,15 @@ function renderAPI() {
   const ep = DATA.api[curEp];
   const sc = ep.scenarios[curSc];
   epList.innerHTML = DATA.api.map((e, i) => `
-    <button class="ep-btn ${i === curEp ? 'is-active' : ''}" role="tab" aria-selected="${i === curEp}" data-ep="${i}">
+    <button class="ep-btn ${i === curEp ? 'is-active' : ''}" role="tab" id="ep-${i}" aria-selected="${i === curEp}" aria-controls="apiView" data-ep="${i}" type="button">
       <span class="ep-method ${e.method.toLowerCase()}">${e.method}</span>
       <span class="ep-path">${esc(e.path)}</span>
     </button>`).join('');
+  const apiView = $('#apiView');
+  if (apiView) apiView.setAttribute('aria-labelledby', 'ep-' + curEp);
   scList.innerHTML = Object.keys(ep.scenarios).map((k) => `
-    <button class="sc-btn ${k === curSc ? 'is-active' : ''}" data-sc="${k}">${ep.scenarios[k].status}</button>`).join('');
+    <button class="sc-btn ${k === curSc ? 'is-active' : ''}" data-sc="${k}" type="button">${ep.scenarios[k].status}</button>`).join('');
+  
   const statusEl = $('#apiStatus');
   statusEl.textContent = sc.status;
   statusEl.classList.toggle('err', sc.err);
@@ -807,9 +827,7 @@ const tlItem = (t) => `
   </li>`;
 $('#timeline').innerHTML = DATA.timeline.map(tlItem).join('');
 $('#beyond').innerHTML = DATA.beyond.map(tlItem).join('');
-
 $('#education').innerHTML = DATA.education.map(tlItem).join('');
-
 $('#leadership').innerHTML = DATA.leadership.map(tlItem).join('');
 
 $('#stackMatrix').innerHTML = DATA.stack.map((g) => `
@@ -818,6 +836,14 @@ $('#stackMatrix').innerHTML = DATA.stack.map((g) => `
     <table><tbody>${g.rows.map(([k, v]) => '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join('')}</tbody></table>
   </div>`).join('');
 
+
+
+const revealTargets = $$('.sec-head, .hero-line, .bento, .stats-row, .filter-bar, .proj-row, .tabs, .topo-wrap, .api-wrap, .timeline li, .sub-head, .matrix, .contact-card, .colophon');
+revealTargets.forEach((el) => el.classList.add('reveal'));
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); } });
+}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+revealTargets.forEach((el) => revealObs.observe(el));
 /* --------------------------------------------------------------------------
    Copy email buttons
    -------------------------------------------------------------------------- */
@@ -867,7 +893,7 @@ function fuzzy(query, text) {
     if (t[ti] === q[qi]) { qi++; streak++; score += 1 + streak; } else { streak = 0; }
   }
   if (qi < q.length) return -1;
-  if (t.includes(q)) score += 20; // contiguous match bonus
+  if (t.includes(q)) score += 20;
   return score;
 }
 function markMatch(query, text) {
@@ -957,7 +983,7 @@ function jumpTo(hash) {
   const target = document.querySelector(hash);
   if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
-let pendingG = false;
+let pendingG = false, pendingGTimer = null;
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
   const mod = e.metaKey || e.ctrlKey;
@@ -973,23 +999,28 @@ document.addEventListener('keydown', (e) => {
     if (!palette.hidden) closePalette();
     else if (!helpSheet.hidden) closeHelp();
     else if (!caseDrawer.hidden) closeOverlay(caseScrim, caseDrawer);
-    else if (!mobileDrawer.hidden) closeOverlay(drawerScrim, mobileDrawer);
+    else if (!mobileDrawer.hidden) closeDrawer();
     return;
   }
   if (e.key === 't' || e.key === 'T') { toggleTheme(); return; }
   if (e.key === '?') { e.preventDefault(); openHelp(); return; }
-  if (e.key === 'g' || e.key === 'G') { pendingG = true; setTimeout(() => { pendingG = false; }, 900); return; }
-  if (pendingG && (e.key === 'p' || e.key === 'P')) { pendingG = false; jumpTo('#projects'); }
+  if (e.key === 'g' || e.key === 'G') {
+    pendingG = true;
+    if (pendingGTimer) clearTimeout(pendingGTimer);
+    pendingGTimer = setTimeout(() => { pendingG = false; pendingGTimer = null; }, 900);
+    return;
+  }
+  if (pendingG && (e.key === 'p' || e.key === 'P')) {
+    pendingG = false;
+    if (pendingGTimer) { clearTimeout(pendingGTimer); pendingGTimer = null; }
+    jumpTo('#projects');
+  }
 });
 
 /* Close mobile drawer if viewport grows past the breakpoint */
 matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
-  if (e.matches && !mobileDrawer.hidden) closeOverlay(drawerScrim, mobileDrawer);
+  if (e.matches && !mobileDrawer.hidden) closeDrawer();
 });
-
-
-
-
 
 /* --------------------------------------------------------------------------
    LIVING LAYER — scroll progress, cursor-reactive dot field, role rotator,
@@ -1011,12 +1042,11 @@ updateProgress();
 /* --- Cursor-reactive dot field --- */
 const bg = $('#bgCanvas'), bctx = bg.getContext('2d');
 const pointer = { x: -9999, y: -9999 };
-let dots = [], dotRGB = '154, 161, 173', accentRGB = '16, 185, 129';
+let dots = [], dotRGB = '107, 114, 128', accentRGB = '16, 185, 129';
 function readDotColors() {
   const cs = getComputedStyle(document.documentElement);
-  const hex2rgb = (hex) => { const n = parseInt(hex.trim().slice(1), 16); return ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255); };
-  dotRGB = hex2rgb(cs.getPropertyValue('--faint'));
-  accentRGB = hex2rgb(cs.getPropertyValue('--accent'));
+  dotRGB = cs.getPropertyValue('--faint-rgb').trim() || '107, 114, 128';
+  accentRGB = cs.getPropertyValue('--accent-rgb').trim() || '16, 185, 129';
 }
 function sizeBg() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -1049,14 +1079,18 @@ function drawBg() {
   }
 }
 function bgLoop() {
-  if (!document.hidden) { if (!reducedNow()) drawBg(); else bctx.clearRect(0, 0, innerWidth, innerHeight); }
+  if (!document.hidden && !reducedNow()) drawBg();
   requestAnimationFrame(bgLoop);
 }
+
 addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
 addEventListener('pointerleave', () => { pointer.x = -9999; pointer.y = -9999; });
 addEventListener('resize', sizeBg);
-readDotColors(); sizeBg(); drawBg(); requestAnimationFrame(bgLoop);
-themeToggle.addEventListener('click', () => setTimeout(readDotColors, 0));
+readDotColors(); sizeBg();
+if (!reducedNow()) drawBg();
+requestAnimationFrame(bgLoop);
+
+// themeToggle.addEventListener('click', () => setTimeout(readDotColors, 0));
 
 /* --- Rotating role ticker (defaults to SOFTWARE ENGINEER with no JS) --- */
 const ROLES = ['SOFTWARE ENGINEER', 'BACKEND ENGINEER', 'AI SYSTEMS BUILDER', 'API ENGINEER'];

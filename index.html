@@ -50,11 +50,11 @@
     <header class="topbar" aria-label="Site header">
         <a href="#top" class="topbar-logo">PO<span class="accent">.</span>ssaiku</a>
         <div class="topbar-actions">
-            <button class="palette-trigger" id="paletteTriggerMobile" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
+            <button class="palette-trigger" id="paletteTriggerMobile" type="button" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                 <span>Jump</span><kbd>⌘K</kbd>
             </button>
-            <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
         </div>
@@ -65,7 +65,7 @@
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
         <div class="md-head">
             <span class="mono muted">INDEX</span>
-            <button class="icon-btn" id="drawerClose" aria-label="Close menu">
+            <button class="icon-btn" id="drawerClose" type="button" aria-label="Close menu">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -90,10 +90,6 @@
             <div class="rail-inner">
                 <div class="rail-id">
                     <div class="rail-id-head">
-                        <!-- <span class="avatar" id="railAvatar">
-                            <img src="img/pic.webp" alt="Portrait of Prosper Ossaiku" width="56" height="56" onerror="this.parentElement.classList.add('no-img')">
-                            <span class="avatar-dot" aria-hidden="true"></span>
-                        </span> -->
                         <div>
                             <h1 class="rail-name">Prosper Ossaiku</h1>
                             <p class="rail-role">Software Engineer — backend systems and AI workflows on Python, Django and FastAPI.</p>
@@ -121,7 +117,7 @@
                     </ul>
                 </nav>
 
-                <button class="palette-trigger wide" id="paletteTrigger" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
+                <button class="palette-trigger wide" id="paletteTrigger" type="button" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Search / Jump</span><kbd>⌘K</kbd>
                 </button>
@@ -227,7 +223,7 @@
                 <div class="sec-head">
                     <span class="sec-index mono">03</span>
                     <h2 class="sec-title" id="arch-title">System Design</h2>
-                    <span class="sec-note mono">grounded in GIScopo,an integration-heavy system</span>
+                    <span class="sec-note mono">grounded in GIScopo, an integration-heavy system</span>
                 </div>
 
                 <div class="tabs" role="tablist" aria-label="Architecture explorer views">
@@ -238,12 +234,11 @@
 
                 <!-- Tab A: topology -->
                 <div class="tab-panel" role="tabpanel" id="tab-topology" aria-labelledby="tabbtn-topology">
+                    <p class="fine mono">TIP · CLICK A NODE TO INSPECT ITS RESPONSIBILITY, PROTOCOL AND FAILURE BEHAVIOUR. DASHED LINES SHOW THE REQUEST PATH.</p>
                     <div class="topo-wrap">
-                        <p class="fine mono">TIP · CLICK A NODE TO INSPECT ITS RESPONSIBILITY, PROTOCOL AND FAILURE BEHAVIOUR. DASHED LINES SHOW THE REQUEST PATH.</p>
                         <div class="topo-canvas" id="topoCanvas"><!-- SVG injected by js/main.js --></div>
                         <aside class="inspector" id="nodeInspector" aria-live="polite"><!-- injected --></aside>
                     </div>
-                    <p class="fine mono">TIP · CLICK A NODE TO INSPECT ITS RESPONSIBILITY, PROTOCOL AND FAILURE BEHAVIOUR. DASHED LINES SHOW THE REQUEST PATH.</p>
                 </div>
 
                 <!-- Tab B: API inspector -->
@@ -255,7 +250,7 @@
                             <span class="api-side-label mono">SCENARIO</span>
                             <div class="sc-list" id="scList" role="group" aria-label="Response scenarios"><!-- injected --></div>
                         </div>
-                        <div class="api-view">
+                        <div class="api-view" id="apiView" role="tabpanel" aria-labelledby="ep-0">
                             <div class="api-meta">
                                 <span class="mono" id="apiStatus">200 OK</span>
                                 <span class="mono muted" id="apiLatency">~ simulated</span>
@@ -322,7 +317,7 @@
 
             <footer class="colophon">
                 <span class="mono">PROSPER OSSAIKU · LAGOS, NG</span>
-                <span class="mono muted">VANILLA HTML5 + CSS3 + JS · NO FRAMEWORKS · <span id="year"> <script>document.write(new Date().getFullYear())</script> </span></span>
+                <span class="mono muted">VANILLA HTML5 + CSS3 + JS · NO FRAMEWORKS · <span id="year"></span></span>
                 <button class="theme-toggle mono" id="themeToggle" type="button" aria-label="Toggle color theme" aria-keyshortcuts="T">THEME: <span id="themeLabel">DARK</span></button>
             </footer>
         </main>
@@ -336,7 +331,7 @@
                 <span class="mono drawer-domain" id="drawerDomain"></span>
                 <h3 id="drawerTitle"></h3>
             </div>
-            <button class="icon-btn" id="caseClose" aria-label="Close case study">
+            <button class="icon-btn" id="caseClose" type="button" aria-label="Close case study">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -348,7 +343,7 @@
     <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
         <div class="palette-input-row">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="paletteInput" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-activedescendant="" placeholder="Type a command or search..." autocomplete="off" spellcheck="false">
+            <input type="text" id="paletteInput" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-activedescendant="" aria-label="Search commands and sections" placeholder="Type a command or search..." autocomplete="off" spellcheck="false">
             <kbd>ESC</kbd>
         </div>
         <ul class="palette-list" id="paletteList" role="listbox" aria-label="Commands"><!-- injected --></ul>
@@ -362,7 +357,7 @@
     <div class="help-sheet" id="helpSheet" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden>
         <div class="drawer-head">
             <h3>Keyboard shortcuts</h3>
-            <button class="icon-btn" id="helpClose" aria-label="Close shortcuts">
+            <button class="icon-btn" id="helpClose" type="button" aria-label="Close shortcuts">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
         </div>
