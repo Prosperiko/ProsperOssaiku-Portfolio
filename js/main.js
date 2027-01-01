@@ -354,7 +354,7 @@ const DATA = {
   ],
 
   timeline: [
-    { when: 'MAR 2026 – DEC 2026', title: 'Team Lead, Cowrywise Skill-Based Program (Backend Engineering Track), Subgroup', org: 'COWRYWISE',
+    { when: 'MAR 2026 – DEC 2026', title: 'Subgroup Team Lead — Cowrywise Skill-Based Backend Engineering Program', org: 'COWRYWISE',
       desc: 'Lead a 4-person backend team, shipping 3+ lightweight microservices and external API integrations in FastAPI to optimize data retrieval and backend communication, while managing sprint deliverables and resolving technical escalations.' },
     { when: 'OCT 2025 – DEC 2025', title: 'Fullstack Engineering Intern Team Lead', org: 'PROGRAMMIFY INTERNSHIP PROGRAM (PIP4)',
       desc: 'Led a 5-person engineering team through weekly challenges and intensive Build Weeks, owning deliverables and unblocking technical issues. When a submission deadline nearly slipped, I introduced daily check-ins to keep part-time teammates aligned. We delivered on time.' },
@@ -381,7 +381,7 @@ const DATA = {
     { when: 'OCT 2024 – FEB 2025', title: 'Python Data Analyst Trainee', org: 'YOMI DENZEL FOUNDATION',
       desc: 'Cleaned and standardized large datasets with Pandas and NumPy, automated repetitive analysis tasks, and built Tableau dashboards and Matplotlib analyses. Ran concurrently with the ML track.' },
     { when: 'AUG 2024 – FEB 2025', title: 'Python & Machine Learning Trainee', org: 'YOMI DENZEL FOUNDATION',
-      desc: 'Led the team that built Fincom, an expense-tracking MVP with a Flask backend and an OpenAI-powered chatbot (see projects). Assisted peers with debugging and code review.' },
+      desc: 'Cleaned and standardized datasets with Pandas and NumPy, automated repetitive analysis tasks, and built Matplotlib and Tableau dashboards. Assisted peers with debugging and code review.' },
   ],
 
   leadership: [
